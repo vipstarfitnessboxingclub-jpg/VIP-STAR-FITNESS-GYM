@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Star Fitness Gym - Premium Health & Fitness Club</title>
+    <!-- Google Fonts for Bold Impact Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+
+        /* --- THEME COLORS --- */
+        :root {
+            --primary-red: #dc2626;
+            --hover-red: #b91c1c;
+            --dark-bg: #0b0b0b;
+            --card-bg: #141414;
+            --light-card: #1f1f1f;
+            --text-gray: #a3a3a3;
+            --text-light: #e5e5e5;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: rgba(11, 11, 11, 0.98);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1f1f1f;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-red), #500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            font-weight: 900;
+            font-size: 20px;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
+        }
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+        .logo-text span {
+            color: var(--primary-red);
+            font-size: 13px;
+            font-weight: 700;
+            display: block;
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+        nav ul {
+            display: flex;
+            gap: 25px;
+        }
+        nav ul li a {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            padding: 5px 0;
+            position: relative;
+        }
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-red);
+            transition: width 0.3s ease;
+        }
+        nav ul li a:hover::after, nav ul li a.active::after {
+            width: 100%;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary-red);
+        }
+        .btn-join-nav {
+            background-color: var(--primary-red);
+            color: #fff;
+            padding: 10px 22px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            font-size: 12px;
+            transition: background 0.3s, transform 0.2s;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-join-nav:hover {
+            background-color: var(--hover-red);
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 88vh;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+        }
+        .hero-content {
+            max-width: 650px;
+            z-index: 2;
+        }
+        .hero-content h3 {
+            color: var(--primary-red);
+            font-size: 24px;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 5px;
+            letter-spacing: 1.5px;
+        }
+        .hero-content h2 {
+            font-size: 60px;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .hero-content h2 span {
+            color: var(--primary-red);
+            background: linear-gradient(to right, #ff3333, #b91c1c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-content p {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .btn-red {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 14px 35px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+        }
+        .btn-red:hover {
+            background-color: var(--hover-red);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+            padding: 12px 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background-color: white;
+            color: #000;
+            transform: translateY(-2px);
+        }
+        
+        /* Floating Contact Buttons */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 9999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.05) translateY(-3px);
+            background-color: #20ba5a;
+        }
+
+        /* --- FEATURES STRIP --- */
+        .features-strip {
+            background-color: var(--card-bg);
+            padding: 40px 5%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            border-bottom: 1px solid #1f1f1f;
+        }
+        .feature-box {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 10px;
+            transition: transform 0.3s;
+        }
+        .feature-box:hover {
+            transform: translateY(-3px);
+        }
+        .feature-box i {
+            font-size: 36px;
+            color: var(--primary-red);
+            background: rgba(220, 38, 38, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .feature-box h4 {
+            font-size: 15px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .feature-box p {
+            color: var(--text-gray);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        /* --- SECTION STRUCTURE --- */
+        .section-container {
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 50px;
+        }
+        
+        /* About Us Section */
+        .about-sec h2 {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+        .about-sec h2 span { color: var(--primary-red); }
+        .about-sec p {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        .btn-read-more {
+            border: 2px solid var(--primary-red);
+            color: #fff;
+            padding: 10px 24px;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .btn-read-more:hover {
+            background-color: var(--primary-red);
+        }
+
+        /* Membership Plans */
+        .membership-sec h2 {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+        .membership-sec h2 span { color: var(--primary-red); }
+        
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .plan-card {
+            background-color: var(--card-bg);
+            border: 1px solid #1f1f1f;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 6px;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-between: space-between;
+        }
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border-color: #333;
+        }
+        .plan-card.featured {
+            border: 2px solid var(--primary-red);
+            background-color: #161010;
+            box-shadow: 0 5px 20px rgba(220, 38, 38, 0.15);
+        }
+        .plan-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-red);
+            color: white;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+        .plan-title {
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        .stars {
+            color: #fbbf24;
+            font-size: 12px;
+            margin: 8px 0 18px 0;
+        }
+        .plan-price {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+        .plan-price span {
+            font-size: 12px;
+            color: var(--text-gray);
+            display: block;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .plan-features {
+            margin: 25px 0;
+            text-align: left;
+            flex-grow: 1;
+        }
+        .plan-features li {
+            font-size: 12.5px;
+            margin-bottom: 12px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .plan-features li i {
+            color: var(--primary-red);
+            font-size: 14px;
+        }
+        .btn-plan {
+            display: block;
+            width: 100%;
+            padding: 12px 0;
+            border: 1px solid #333;
+            background-color: transparent;
+            color: #fff;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 12px;
+            border-radius: 4px;
+            margin-top: auto;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-plan:hover {
+            background-color: white;
+            color: #000;
+            border-color: white;
+        }
+        .plan-card.featured .btn-plan {
+            background-color: var(--primary-red);
+            border: none;
+            color: white;
+        }
+        .plan-card.featured .btn-plan:hover {
+            background-color: var(--hover-red);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        /* --- TRAINERS & BMI SECTION --- */
+        .trainers-bmi-container {
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: 1.4fr 1.4fr;
+            gap: 50px;
+            background-color: #090909;
+        }
+
+        /* Trainers Column */
+        .trainers-sec h2 {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        .trainers-sec h2 span { color: var(--primary-red); }
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .trainer-card {
+            background-color: var(--card-bg);
+            border: 1px solid #1f1f1f;
+            text-align: center;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .trainer-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-red);
+        }
+        .trainer-img-holder {
+            width: 100%;
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            background-color: #222;
+            transition: transform 0.5s;
+        }
+        .trainer-card:hover .trainer-img-holder {
+            transform: scale(1.05);
+        }
+        .trainer-info {
+            padding: 18px 10px;
+            background-color: var(--card-bg);
+            position: relative;
+            z-index: 2;
+        }
+        .trainer-info h4 {
+            font-size: 15px;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: #fff;
+        }
+        .trainer-info p {
+            color: var(--primary-red);
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+        .trainer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .trainer-socials a {
+            font-size: 12px;
+            color: var(--text-gray);
+            transition: color 0.3s;
+        }
+        .trainer-socials a:hover {
+            color: #fff;
+        }
+
+        /* BMI Calculator Layout styling */
+        .bmi-sec h2 {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        .bmi-sec h2 span { color: var(--primary-red); }
+        
+        .bmi-wrapper {
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-radius: 8px;
+            border: 1px solid #1f1f1f;
+            display: flex;
+            gap: 25px;
+            flex-direction: column;
+        }
+        .bmi-inputs-row {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+        .bmi-form {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .input-group {
+            position: relative;
+        }
+        .input-group i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #555;
+            font-size: 14px;
+        }
+        .bmi-form input, .bmi-form select {
+            width: 100%;
+            padding: 14px 14px 14px 40px;
+            background-color: #0b0b0b;
+            border: 1px solid #262626;
+            color: white;
+            font-size: 13.5px;
+            border-radius: 4px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .bmi-form input:focus, .bmi-form select:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 8px rgba(220, 38, 38, 0.2);
+        }
+        .btn-bmi {
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 13px;
+            transition: 0.3s;
+            letter-spacing: 0.5px;
+        }
+        .btn-bmi:hover {
+            background-color: var(--hover-red);
+        }
+        .bmi-display {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-left: 1px solid #1f1f1f;
+            padding-left: 25px;
+            min-height: 200px;
+        }
+        
+        /* Speedometer/Gauge UI structure */
+        .gauge-container {
+            position: relative;
+            width: 180px;
+            height: 90px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .gauge-bg {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(from 270deg, #38bdf8 0deg 45deg, #4ade80 45deg 100deg, #facc15 100deg 140deg, #f87171 140deg 180deg, transparent 180deg);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .gauge-cover {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-color: var(--card-bg);
+            position: absolute;
+            bottom: -70px;
+            left: 20px;
+            z-index: 2;
+        }
+        .gauge-needle {
+            width: 4px;
+            height: 80px;
+            background-color: #fff;
+            position: absolute;
+            bottom: 0;
+            left: 88px;
+            transform-origin: bottom center;
+            transform: rotate(-90deg);
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 3;
+            border-radius: 4px;
+        }
+        
+        .bmi-score {
+            font-size: 36px;
+            font-weight: 900;
+            margin-top: 15px;
+            color: #fff;
+            line-height: 1;
+        }
+        .bmi-status {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-gray);
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        /* Dynamic Diet Plan Output Container */
+        .diet-plan-container {
+            margin-top: 10px;
+            border-top: 1px solid #1f1f1f;
+            padding-top: 25px;
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .diet-card {
+            background-color: #0b0b0b;
+            border: 1px solid #1f1f1f;
+            border-left: 4px solid var(--primary-red);
+            padding: 25px;
+            border-radius: 4px;
+        }
+        .diet-card h4 {
+            font-size: 15px;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+        .diet-card h4 span {
+            color: var(--primary-red);
+        }
+        .diet-meals {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .meal-box {
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #1f1f1f;
+            transition: all 0.3s;
+        }
+        .meal-box:hover {
+            border-color: #333;
+            transform: scale(1.01);
+        }
+        .meal-box strong {
+            font-size: 13px;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        .meal-box p {
+            font-size: 12.5px;
+            color: #d4d4d4;
+            line-height: 1.5;
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-sec {
+            padding: 80px 5%;
+            background-color: var(--dark-bg);
+        }
+        .gallery-sec h2 {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .gallery-sec h2 span { color: var(--primary-red); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .gallery-item {
+            position: relative;
+            height: 220px;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid #1f1f1f;
+        }
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.5s ease;
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(220, 38, 38, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .gallery-overlay i {
+            font-size: 28px;
+            color: white;
+            transform: scale(0.7);
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-item:hover .gallery-overlay i {
+            transform: scale(1);
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        .testimonials-sec {
+            padding: 80px 5%;
+            background-color: #090909;
+            border-top: 1px solid #1f1f1f;
+        }
+        .testimonials-sec h2 {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .testimonials-sec h2 span { color: var(--primary-red); }
+        .testimonials-sub {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .testimonial-card {
+            background-color: var(--card-bg);
+            border: 1px solid #1f1f1f;
+            padding: 30px;
+            border-radius: 6px;
+            position: relative;
+        }
+        .testimonial-card i.quote-icon {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            font-size: 32px;
+            color: rgba(220, 38, 38, 0.15);
+        }
+        .stars-review {
+            color: #fbbf24;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        .testimonial-card p {
+            font-size: 13.5px;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .client-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .client-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #333;
+            background-size: cover;
+            background-position: center;
+        }
+        .client-info h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .client-info span {
+            font-size: 11px;
+            color: var(--primary-red);
+            font-weight: 600;
+        }
+
+        /* --- CONTACT/LEAD MODAL & FORM POPUP --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-box {
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary-red);
+            width: 100%;
+            max-width: 450px;
+            padding: 35px;
+            border-radius: 6px;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .modal-overlay.active .modal-box {
+            transform: translateY(0);
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .modal-close:hover { color: #fff; }
+        .modal-box h3 {
+            font-size: 22px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+        .modal-box h3 span { color: var(--primary-red); }
+        .modal-box p {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .modal-form input, .modal-form select, .modal-form textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #0b0b0b;
+            border: 1px solid #262626;
+            color: white;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+        }
+        .modal-form input:focus, .modal-form select:focus, .modal-form textarea:focus {
+            border-color: var(--primary-red);
+        }
+        .btn-submit-form {
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 13px;
+        }
+        .btn-submit-form:hover { background-color: var(--hover-red); }
+
+        /* Lightbox Image Viewer */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .lightbox-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .lightbox-img {
+            max-width: 85%;
+            max-height: 80vh;
+            border: 2px solid #333;
+            border-radius: 4px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* --- FOOTER & CONTACT AREA --- */
+        footer {
+            background-color: #050505;
+            padding: 60px 5% 20px 5%;
+            border-top: 1px solid #141414;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 25px;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+        .footer-col h3 span { color: var(--primary-red); }
+        
+        /* Contact List */
+        .contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 13px;
+            margin-bottom: 18px;
+            color: #cccccc;
+            line-height: 1.4;
+        }
+        .contact-list li i {
+            color: var(--primary-red);
+            font-size: 16px;
+            margin-top: 2px;
+        }
+
+        /* Quick Links */
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .links-grid a {
+            font-size: 13px;
+            color: var(--text-gray);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .links-grid a:hover { color: #fff; transform: translateX(3px); }
+
+        /* Map Interactive/Clickable Box */
+        .map-box {
+            background-color: #222;
+            height: 170px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--text-light);
+            border: 1px solid #1f1f1f;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=400') no-repeat center center/cover;
+            text-align: center;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .map-box:hover {
+            border-color: var(--primary-red);
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.1);
+        }
+
+        /* Copyright bar */
+        .copyright-bar {
+            border-top: 1px solid #111;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #555;
+        }
+
+        /* --- RESPONSIVENESS (Fix layout screens completely) --- */
+        @media (max-width: 1100px) {
+            .section-container, .trainers-bmi-container, .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .features-strip {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 15px 3%;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .plans-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .trainers-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .features-strip {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                height: auto;
+                padding: 80px 5%;
+            }
+            .hero-content h2 {
+                font-size: 40px;
+            }
+            .bmi-inputs-row {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+            .bmi-form, .bmi-display {
+                width: 100%;
+            }
+            .bmi-display {
+                border-left: none;
+                border-top: 1px solid #1f1f1f;
+                padding-left: 0;
+                padding-top: 25px;
+            }
+            .diet-meals {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .copyright-bar {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WHATSAPP FLOATING BUTTON (REAL LINK) -->
+    <a href="https://wa.me/923332265527?text=Hi%20VIP%20Star%20Gym,%20I%20want%20to%20know%20more%20about%20membership%20plans." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp" style="font-size: 24px;"></i> WhatsApp Chat
+    </a>
+
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <div class="logo-area" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+            <div class="logo-circle"><img class="logo-circle" src="logo.jpeg" alt=""></div>
+            <div class="logo-text">
+                <h1>VIP STAR</h1>
+                <span>FITNESS GYM</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active" onclick="setActive(this)">Home</a></li>
+                <li><a href="#about" onclick="setActive(this)">About Us</a></li>
+                <li><a href="#plans" onclick="setActive(this)">Plans</a></li>
+                <li><a href="#trainers" onclick="setActive(this)">Trainers</a></li>
+                <li><a href="#gallery" onclick="setActive(this)">Gallery</a></li>
+                <li><a href="#bmi" onclick="setActive(this)">BMI & Diet</a></li>
+                <li><a href="#contact" onclick="setActive(this)">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="btn-join-nav" onclick="openModal('General Membership Enquiry')">Join Now</button>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h3>Build Your Body</h3>
+            <h2>STRENGTH<br><span>ACHIEVE</span><br>YOUR GOAL</h2>
+            <p>Transform your physique with our elite strength conditioning modules, high-tech training systems, and bespoke nutritional protocols.</p>
+            <div class="hero-buttons">
+                <button class="btn-red" onclick="openModal('Hero Join Request')">Get Started <i class="fas fa-arrow-right"></i></button>
+                <a href="#plans" class="btn-outline">View Packages</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <section class="features-strip">
+        <div class="feature-box">
+            <i class="fa-solid fa-dumbbell"></i>
+            <div>
+                <h4>Heavy Pro Equipment</h4>
+                <p>Imported biomechanically perfect machines and extensive free weights track.</p>
+            </div>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-user-ninja"></i>
+            <div>
+                <h4>Certified Coaches</h4>
+                <p>Dedicated coaches to construct scientifically backed training loops.</p>
+            </div>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <div>
+                <h4>Tailored Diet Plans</h4>
+                <p>Macronutrient calculated structured dietary blueprints for optimal results.</p>
+            </div>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <div>
+                <h4>Vibrant Atmosphere</h4>
+                <p>High energy acoustics, clean ventilated spaces, and strong community drive.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT & MEMBERSHIP PLANS SECTION -->
+    <div class="section-container" id="about">
+        <!-- About Section -->
+        <section class="about-sec">
+            <h2>About <span>Our Gym</span></h2>
+            <p>At VIP Star Fitness Gym, we stand as a premier fitness destination engineered to inspire strength, discipline, and absolute transformations. We maintain an uncompromising environment packing commercial grade machinery, elite strength tools, and top-tier fitness professional assets.</p>
+            <p>Whether your trajectory demands severe fat reduction, deep skeletal muscular hypertrophy, or raw athletic performance enhancement, our frameworks deliver maximum execution potential.</p>
+            <button class="btn-read-more" onclick="openModal('Read More - About Us Context')">Learn More Strategy</button>
+        </section>
+
+        <!-- Membership Plans Section -->
+        <section class="membership-sec" id="plans">
+            <h2>Membership <span>Packages</span></h2>
+            <div class="plans-grid">
+                <!-- Basic Plan -->
+                <div class="plan-card featured">
+                    <div>
+                        <div class="plan-title">Starting Fees</div>
+                        <div class="stars"><i class="fas fa-star"></i></div>
+                        <div class="plan-price">PKR 1500 <span>NEW ADMISSION </span></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check-circle"></i> General Gym Access</li>
+                            <!-- <li><i class="fas fa-check-circle"></i> Complete Cardio Deck</li> -->
+                            <!-- <li><i class="fas fa-check-circle"></i> Locker Rooms Access</li> -->
+                            <li><i class="fas fa-check-circle"></i> Initial Machine Setup</li>
+                        </ul>
+                    </div>
+                    <button class="btn-plan" onclick="openModal('Basic Plan Subscription - PKR 1,500')">Select Tier</button>
+                </div>
+                <!-- MONTHLY FEES  -->
+                <div class="plan-card featured">
+                    <div>
+                        <div class="plan-title">MONTHLY FEES</div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <div class="plan-price">PKR 1,000<span>/ MONTHLY</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check-circle"></i> Full Facility Access</li>
+                            <li><i class="fas fa-check-circle"></i> Strength & Free Weight</li>
+                            <li><i class="fas fa-check-circle"></i> Custom Macro Diet plan</li>
+                            <!-- <li><i class="fas fa-check-circle"></i> Weekly Progress Review</li> -->
+                            <!-- <li><i class="fas fa-check-circle"></i> 4 Days Trainer Check-ins</li> -->
+                        </ul>
+                    </div>
+                    <button class="btn-plan" onclick="openModal('Standard Pro Subscription - PKR 1,000')">Select Tier</button>
+                </div>
+
+                <!-- CARDIO + GYM  -->
+                <div class="plan-card featured">
+                    <div>
+                        <div class="plan-title">CARDIO + GYM</div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <div class="plan-price">PKR 2,500<span>/ MONTHLY</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check-circle"></i> Running & Weight Training</li>
+                            <li><i class="fas fa-check-circle"></i> Treadmill Training & Muscle Building</li>
+                            <li><i class="fas fa-check-circle"></i> Cycling & Strength Training</li>
+                            <li><i class="fas fa-check-circle"></i> HIIT Workouts & Dumbbell Workouts</li>
+                            <li><i class="fas fa-check-circle"></i> Fat Burn Exercises & Full Body Exercises</li>
+                            <li><i class="fas fa-check-circle"></i> Endurance Training & Chest & Arm Workouts</li>
+                            <li><i class="fas fa-check-circle"></i> Warm-Up Sessions & Fitness Coaching</li>
+                            <li><i class="fas fa-check-circle"></i> Cycling</li>
+                            <!-- <li><i class="fas fa-check-circle"></i> Cycling</li> -->
+                            <!-- <li><i class="fas fa-check-circle"></i> Weekly Progress Review</li> -->
+                            <!-- <li><i class="fas fa-check-circle"></i> 4 Days Trainer Check-ins</li> -->
+                        </ul>
+                    </div>
+                    <button class="btn-plan" onclick="openModal('Standard Pro Subscription - PKR 2,500')">Select Tier</button>
+                </div>
+
+                                <!-- 👥 Group Training  -->
+                <div class="plan-card featured">
+                    <div>
+                        <div class="plan-title">👥 Group Training</div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <div class="plan-price">PKR 3,000<span>/ MONTHLY</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check-circle"></i> Team Workout Sessions</li>
+                            <li><i class="fas fa-check-circle"></i>HIIT Group Classes</li>
+                            <li><i class="fas fa-check-circle"></i> Strength Workouts</li>
+                            <li><i class="fas fa-check-circle"></i> Motivation & Support</li>
+                            <li><i class="fas fa-check-circle"></i> Fat Burn Sessions</li>
+                            <li><i class="fas fa-check-circle"></i> Fun Fitness Activities</li>
+                            <li><i class="fas fa-check-circle"></i> Beginner Friendly Classes</li>
+                            <!-- <li><i class="fas fa-check-circle"></i> Cycling</li> -->
+                            <!-- <li><i class="fas fa-check-circle"></i> Cycling</li> -->
+                            <!-- <li><i class="fas fa-check-circle"></i> Weekly Progress Review</li> -->
+                            <!-- <li><i class="fas fa-check-circle"></i> 4 Days Trainer Check-ins</li> -->
+                        </ul>
+                    </div>
+                    <button class="btn-plan" onclick="openModal('Standard Pro Subscription - PKR 3,000')">Select Tier</button>
+                </div>
+
+                
+                <!-- Premium Plan -->
+                <div class="plan-card featured">
+                    <div>
+                        <div class="plan-title">PERSONAL TRAINING</div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <div class="plan-price">PKR 5,000<span>/ MONTHLY</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check-circle"></i> One-on-One Coaching</li>
+                            <li><i class="fas fa-check-circle"></i> Custom Workout Plans</li>
+                            <li><i class="fas fa-check-circle"></i> Weight Loss Guidance</li>
+                            <li><i class="fas fa-check-circle"></i> Muscle Gain Training</li>
+                            <li><i class="fas fa-check-circle"></i> Strength Improvement</li>
+                            <li><i class="fas fa-check-circle"></i>Diet & Fitness Tips</li>
+                            <li><i class="fas fa-check-circle"></i>Body Progress Tracking</li>
+                            <li><i class="fas fa-check-circle"></i>Beginner Friendly Sessionss</li>
+                        </ul>
+                    </div>
+                    <button class="btn-plan" onclick="openModal('Elite Premium Subscription - PKR 5000')">Select Tier</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TRAINERS & BMI CALCULATOR SECTION -->
+    <div class="trainers-bmi-container" id="trainers">
+        <!-- Trainers Section -->
+        <section class="trainers-sec">
+            <h2>Expert <span>Coaches</span></h2>
+            <div class="trainers-grid">
+                <!-- Trainer 1 -->
+                <div class="trainer-card" onclick="openModal('Coach Consultation Request: Yasir Kakar')">
+                    <div class="trainer-img-holder" style="background-image: url('trainer.jpeg')"></div>
+                    <div class="trainer-info">
+                        <h4>Yasir Kakar </h4>
+                        <p>Physique Transformation</p>
+                        <div class="trainer-socials">
+                            <i class="fab fa-instagram"></i> <i class="fab fa-facebook-f"></i> <i class="fab fa-youtube"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BMI Calculator Section (REAL FUNCTIONAL) -->
+        <section class="bmi-sec" id="bmi">
+            <h2>BMI & <span>Nutrition Plan</span></h2>
+            <div class="bmi-wrapper">
+                <div class="bmi-inputs-row">
+                    <div class="bmi-form">
+                        <div class="input-group">
+                            <i class="fa-solid fa-weight-hanging"></i>
+                            <input type="number" id="weight" placeholder="Weight (kg) e.g. 75" min="20" max="250">
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-ruler-vertical"></i>
+                            <input type="number" id="height" placeholder="Height (cm) e.g. 175" min="90" max="240">
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-venus-mars"></i>
+                            <select id="gender">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        <button class="btn-bmi" onclick="calculateBMI()">Analyze Composition</button>
+                    </div>
+                    
+                    <div class="bmi-display">
+                        <!-- Speedometer UI -->
+                        <div class="gauge-container">
+                            <div class="gauge-bg"></div>
+                            <div class="gauge-cover"></div>
+                            <div class="gauge-needle" id="gauge-needle"></div>
+                        </div>
+                        <div class="bmi-score" id="bmi-result">--</div>
+                        <div class="bmi-status" id="bmi-status">Enter metrics to calculate BMI & auto-unlock structural diet blueprints</div>
+                    </div>
+                </div>
+
+                <!-- Professional Diet Plan Section -->
+                <div class="diet-plan-container" id="diet-container">
+                    <div class="diet-card">
+                        <h4 id="diet-title"><span>STRUCTURAL</span> DIET BLUEPRINT</h4>
+                        <div class="diet-meals">
+                            <div class="meal-box">
+                                <strong><i class="fas fa-egg"></i> Breakfast (08:00 AM)</strong>
+                                <p id="meal-breakfast">-</p>
+                            </div>
+                            <div class="meal-box">
+                                <strong><i class="fas fa-bowl-rice"></i> Lunch (02:00 PM)</strong>
+                                <p id="meal-lunch">-</p>
+                            </div>
+                            <div class="meal-box">
+                                <strong><i class="fas fa-bolt"></i> Pre-Workout (05:30 PM)</strong>
+                                <p id="meal-pre">-</p>
+                            </div>
+                            <div class="meal-box">
+                                <strong><i class="fas fa-utensils"></i> Dinner (09:00 PM)</strong>
+                                <p id="meal-dinner">-</p>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; text-align: center;">
+                            <button class="btn-bmi" style="padding: 8px 15px; font-size:11px;" onclick="openModal('Custom Personalized Diet Chart Alignment Request')">Lock and Print This Diet Chart</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-sec" id="gallery">
+        <h2>Our <span>Gym Gallery</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox('')">
+                <img style="width: 100%; height: 100wh;" src="gallery.jpeg" alt="">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800')">
+                <div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=500')"></div>
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800')">
+                <div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=500')"></div>
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1571731956622-9a3427916b84?q=80&w=800')">
+                <div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1571731956622-9a3427916b84?q=80&w=500')"></div>
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-sec">
+        <h2>Success <span>Stories</span></h2>
+        <div class="testimonials-sub">Real transformations, real results from VIP Star members</div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <div class="stars-review"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Lost 14kg fat in exactly 4 months under standard pro plan guidelines. The coaches understand pure mechanics and the environment keeps you aggressive."</p>
+                <div class="client-profile">
+                    <div class="client-avatar" style="background-image: url()"></div>
+                    <div class="client-info">
+                        <h4>Ahmed Raza</h4>
+                        <span>Member (-14kg Fat Loss)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <div class="stars-review"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Best fitness zone in Abidabad area. Imported clean plate-loaded lines, solid dumbbell stacks up to 50kgs, and clean ventilation tracks."</p>
+                <div class="client-profile">
+                    <div class="client-avatar" style="background-image: url('')"></div>
+                    <div class="client-info">
+                        <h4>Kamran Khan</h4>
+                        <span>Member (Muscle Gain)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <div class="stars-review"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"The dynamic BMI diet planner tool matched perfectly with my metabolic type. Extremely streamlined workflow and highly supportive environment."</p>
+                <div class="client-profile">
+                    <div class="client-avatar" style="background-image: url('A')"></div>
+                    <div class="client-info">
+                        <h4>ALI MUHMAMMAD</h4>
+                        <span>Member (Lean Tone Track)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <!-- Contact Us Column -->
+            <div class="footer-col">
+                <h3>Contact <span>Information</span></h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-phone"></i> +92 333 2265527</li>
+                    <li><i class="fa-solid fa-location-dot"></i> 3 BRANCHESS </li>
+                    <li><i class="fa-solid fa-envelope"></i> vipstarfitnessgym@gmail.com</li>
+                    <li><i class="fa-solid fa-clock"></i> Monday - Sunday: 05:00 AM - 12:00 AM</li>
+                </ul>
+            </div>
+
+            <!-- Quick Links Column -->
+            <div class="footer-col">
+                <h3>Navigation <span>Links</span></h3>
+                <div class="links-grid">
+                    <a href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;"><i class="fas fa-angle-right"></i> Home Base</a>
+                    <a href="#about"><i class="fas fa-angle-right"></i> Corporate Profile</a>
+                    <a href="#plans"><i class="fas fa-angle-right"></i> Tier Rates</a>
+                    <a href="#trainers"><i class="fas fa-angle-right"></i> Our Roster</a>
+                    <a href="#gallery"><i class="fas fa-angle-right"></i> Visual Track</a>
+                    <a href="#bmi"><i class="fas fa-angle-right"></i> Core BMI Dial</a>
+                    <a href="#" onclick="openModal('General Query Footer Form'); return false;"><i class="fas fa-angle-right"></i> Help Center</a>
+                </div>
+            </div>
+
+            <!-- Our Location Column -->
+            <div class="footer-col">
+                <h3>Geo <span>Location</span></h3>
+                <div class="map-box" onclick="window.open('https://maps.google.com/?q=Abidabad+Block+A+Karachi', '_blank')">
+                    <div>
+                        <i class="fa-solid fa-location-dot" style="color: var(--primary-red); font-size: 26px; margin-bottom: 8px;"></i><br>
+                        <strong>VIP STAR FITNESS CLUB</strong><br>
+                        <span style="font-size: 11px; color:#aaa; display:block; margin-top:4px;">Click to launch Live Navigation Map Terminal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Bar -->
+        <div class="copyright-bar">
+            <div>&copy; 2026 VIP STAR FITNESS GYM. All Strategic Rights Reserved.</div>
+            <div>Built for High Performance Systems</div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE LEAD MANAGEMENT MODAL WINDOW -->
+    <div class="modal-overlay" id="leadModal">
+        <div class="modal-box">
+            <i class="fas fa-times modal-close" onclick="closeModal()"></i>
+            <h3>Secure Your <span>Spot</span></h3>
+            <p id="modalDescription">Fill your core contact details below to directly link with our administration systems.</p>
+            <form class="modal-form" id="leadForm" onsubmit="handleFormSubmit(event)">
+                <input type="hidden" id="formContext" value="General Membership Request">
+                <input type="text" id="clientName" placeholder="Enter Full Name" required>
+                <input type="tel" id="clientPhone" placeholder="Mobile Number (e.g. 03331234567)" required pattern="[0-9]{11}">
+                <select id="packageSelection">
+                    <option value="NEW ADMISSION FEES- PKR 1,500">NEW ADMISSION FEES- PKR 1,500</option>
+                    <option value="MONTHLY FEES - PKR 1,000" selected>MONTHLY FEES - PKR 1,000</option>
+                    <option value="CARDIO + GYM - PKR 2,500">CARDIO + GYM - PKR 2,500</option>
+                    <option value="GROUP TRAINING FEES - PKR 3,000">GROUP TRAINING FEES - PKR 3,000</option>
+                    <option value="PERSONAL TRAINING FEES - PKR 5,000">PERSONAL TRAINING FEES - PKR 5,000</option>
+                </select>
+                <textarea id="clientMessage" rows="3" placeholder="Any specific requirements or health history note?"></textarea>
+                <button type="submit" class="btn-submit-form">Initialize VIP Desk Connection</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX IMAGE POPUP TRACKER -->
+    <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+        <i class="fas fa-times lightbox-close"></i>
+        <img src="" class="lightbox-img" id="lightboxImage" alt="Enlarged View">
+    </div>
+
+    <!-- LOGICAL SYSTEMS ARCHITECTURE SCRIPTS -->
+    <script>
+        // Set dynamic nav states smoothly
+        function setActive(element) {
+            document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Modal Action Engines
+        function openModal(contextTitle) {
+            document.getElementById('formContext').value = contextTitle;
+            document.getElementById('modalDescription').innerText = `Context action detected: [${contextTitle}]. Enter authorization parameters below to connect via WhatsApp system directly.`;
+            
+            // Auto select option if matching strings
+            const selector = document.getElementById('packageSelection');
+            if(contextTitle.includes('3000')) selector.value = "Basic Monthly Tier - PKR 3000";
+            if(contextTitle.includes('5000')) selector.value = "Standard Pro Tier - PKR 5000";
+            if(contextTitle.includes('8000')) selector.value = "Elite Premium Tier - PKR 8000";
+            
+            document.getElementById('leadModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('leadModal').classList.remove('active');
+        }
+
+        // Direct System Submission Engine converting input to real professional formatted WhatsApp Redirect API
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const context = document.getElementById('formContext').value;
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const chosenPkg = document.getElementById('packageSelection').value;
+            const message = document.getElementById('clientMessage').value;
+
+            // Structural message output creation
+            const waText = `*VIP STAR FITNESS GYM SYSTEM INBOUND*%0A%0A` +
+                           `*Action Context:* ${context}%0A` +
+                           `*Client Name:* ${name}%0A` +
+                           `*Client Phone:* ${phone}%0A` +
+                           `*Selected Tier:* ${chosenPkg}%0A` +
+                           `*Message Details:* ${message}`;
+
+            const baseWaUrl = `https://wa.me/923332265527?text=${waText}`;
+            
+            // Clean modal states and shift user to official WhatsApp thread directly
+            closeModal();
+            window.open(baseWaUrl, '_blank');
+        }
+
+        // Lightbox Media Controllers
+        function openLightbox(imgUrl) {
+            document.getElementById('lightboxImage').src = imgUrl;
+            document.getElementById('lightboxOverlay').classList.add('active');
+        }
+        function closeLightbox() {
+            document.getElementById('lightboxOverlay').classList.remove('active');
+        }
+
+        // REAL FUNCTIONAL COMPOSITION & NUTRITIONAL MATRIX ENGINE
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const heightCm = parseFloat(document.getElementById('height').value);
+            const gender = document.getElementById('gender').value;
+            
+            if (!weight || !heightCm || weight <= 20 || heightCm <= 90) {
+                alert("Critical System Alert: Kindly insert valid physical Weight (kg) and Height (cm) profiles to properly execute analysis.");
+                return;
+            }
+            if (!gender) {
+                alert("Critical System Alert: Gender assignment mandatory for accurate macro profiling alignment.");
+                return;
+            }
+            
+            const heightM = heightCm / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+            document.getElementById('bmi-result').innerText = bmi;
+            
+            let status = "";
+            let statusColor = "#a3a3a3";
+            let needleRotation = -90; 
+
+            let breakfast = "", lunch = "", preWorkout = "", dinner = "", planType = "";
+
+            // Highly customized, professional Urdu/English mixed fitness guidelines
+            if (bmi < 18.5) {
+                status = "Underweight Profile (Muscular Weight Gain Protocol Required)";
+                statusColor = "#38bdf8"; 
+                needleRotation = -55;
+                planType = "HIGH CALORIE HYPERTROPHY VOLUME TRACK";
+                
+                if(gender === "male") {
+                    breakfast = "4 Whole Eggs omelet cooked in Butter, 3 slices of Toast with chunky Peanut butter, 1 large glass Milk mixed with Honey and Oats.";
+                    lunch = "300g Roast Chicken Fillet or Beef chunks, 2 large bowls of Steamed Basmati White Rice, 1 bowl thick Yellow Daal.";
+                    preWorkout = "2 large boiled potatoes seasoned with salt, 1 Banana, 1 shot of concentrated Black Coffee.";
+                    dinner = "250g grilled minced beef or 3 large seekh kebabs, 2 hot wheat Chapatis with a drizzle of Olive Oil, Mixed green salad.";
+                } else {
+                    breakfast = "3 Whole Eggs scrambled, 2 toasted bread slices with organic jam, 1 rich Banana Almond Milkshake.";
+                    lunch = "200g Chicken breast strips, 1.5 bowls of Rice with Lentils, Creamy cucumber raita.";
+                    preWorkout = "1 large Apple slicing dipped in 2 tablespoons of smooth Peanut butter.";
+                    dinner = "1 thick Wheat Roti, 1 big bowl of Mix Seasonal Vegetables cooked in Desi Ghee, 150g boneless Chicken cubes.";
+                }
+            } 
+            else if (bmi >= 18.5 && bmi <= 24.9) {
+                status = "Optimal Fit Composition (Lean Muscle Maintenance System Active)";
+                statusColor = "#4ade80"; 
+                needleRotation = -15;
+                planType = "LEAN CONDITIONING & DENSITY MAINTENANCE";
+
+                if(gender === "male") {
+                    breakfast = "1 whole egg + 4 Egg whites fluffy omelet, 1 cup rolled Oats cooked in water with 10 crushed Almonds.";
+                    lunch = "200g Grilled Clean Chicken, 1 medium Chapati or 1 small bowl Brown Rice, Fresh broccoli & tomato salad track.";
+                    preWorkout = "1 cup Sugarless Green Tea paired with 1 Sweet Potato or half cup Boiled Chickpeas.";
+                    dinner = "250g Grilled Fish fillet or Lean Roast Beef, 1 bowl steamed green beans and carrots, low-fat yogurt.";
+                } else {
+                    breakfast = "3 Egg whites scrambled with spinach and tomatoes, 1 slice of fiber-rich Brown Bread, 1 cup unsweetened Green Tea.";
+                    lunch = "150g boiled Chicken cubes mixed into a large salad bowl, 1 small bowl of red bean salad.";
+                    preWorkout = "A handful of mixed raw walnuts and almonds (around 30 grams max).";
+                    dinner = "1 Bowl of clear shredded Chicken Vegetable hot Soup, half baked sweet potato slice.";
+                }
+            } 
+            else if (bmi >= 25 && bmi <= 29.9) {
+                status = "Overweight Profile (Aggressive Lipolysis & Shred System Mandatory)";
+                statusColor = "#facc15"; 
+                needleRotation = 35;
+                planType = "AGGRESIVE LIQUIDATION CALORIC DEFICIT TRACK";
+
+                if(gender === "male") {
+                    breakfast = "5 Egg whites boiled or poached, half grapefruit or 5 strawberries, 1 strong cup Black Coffee (No Sugar).";
+                    lunch = "Massive green leafy Salad bowl with lemon squeeze dressing, 200g zero-oil Steamed Chicken Breast line.";
+                    preWorkout = "1 cup hot Black Coffee + 4 raw Almonds only (Do not take heavy carbs).";
+                    dinner = "200g baked white fish or grilled chicken breast, 1 plate stir-fried cabbage, mushrooms, and capsicum.";
+                } else {
+                    breakfast = "3 Egg whites boiled, half sliced green apple, 1 glass warm water with 1 tablespoon Apple Cider Vinegar.";
+                    lunch = "1 cup boiled clear Lentils (Daal soup), plenty of raw cucumber, bell pepper, and carrot sticks.";
+                    preWorkout = "1 cup pure premium Green Tea without any honey or sugar molecules.";
+                    dinner = "150g clean steamed Chicken breast seasoned with black pepper and lemon juice, unlimited steamed green spinach.";
+                }
+            } 
+            else {
+                status = "Obese Clinical Grade (Emergency Maximum Caloric Restriction Protocol)";
+                statusColor = "#f87171"; 
+                needleRotation = 70;
+                planType = "STRICT HIGH PROTEIN METABOLIC CRASH SYSTEM";
+
+                breakfast = "4 Egg whites only cooked with water spray and green chilies, 1 cup black coffee or pure black tea.";
+                lunch = "Shredded chicken clear bone broth soup with white cabbage and lemon juice. Zero carbohydrates allowed.";
+                preWorkout = "1 cup pure hot water with organic green tea bag infusion.";
+                dinner = "180g boiled white lean fish or lean chicken breast, fresh green cucumber slices with mint leaves.";
+            }
+
+            // Animate speedometer needle smoothly
+            document.getElementById('gauge-needle').style.transform = `rotate(${needleRotation}deg)`;
+            
+            // Apply text and color transformations to elements
+            const statusDiv = document.getElementById('bmi-status');
+            statusDiv.innerText = status;
+            statusDiv.style.color = statusColor;
+
+            // Inject the data blocks directly into layout without any failure points
+            document.getElementById('diet-title').innerHTML = `<span>${gender.toUpperCase()} - ${planType}</span> ACTIVE ARCHITECTURE`;
+            document.getElementById('meal-breakfast').innerText = breakfast;
+            document.getElementById('meal-lunch').innerText = lunch;
+            document.getElementById('meal-pre').innerText = preWorkout;
+            document.getElementById('meal-dinner').innerText = dinner;
+
+            // Make layout shift visible smoothly
+            document.getElementById('diet-container').style.display = "block";
+            
+            // Auto scroll to diet segment
+            document.getElementById('diet-container').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
